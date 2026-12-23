@@ -1,0 +1,7 @@
+dataset,csv_size_mb,parquet_size_mb,reduction_pct,time_seconds
+orders,103.9206,18.2411,82.45,1.86
+products,2.0666,0.7447,63.96,0.07
+aisles,0.0025,0.0018,28.81,0.01
+departments,0.0003,0.0006,-118.89,0.01
+order_products_prior,550.7953,110.4906,79.94,6.19
+order_products_train,23.5368,4.7459,79.84,0.22

@@ -1,0 +1,5 @@
+dataset,primary_key,total_rows,unique_keys,duplicate_keys
+orders,order_id,3421083,3421083,0
+products,product_id,49688,49688,0
+aisles,aisle_id,134,134,0
+departments,department_id,21,21,0

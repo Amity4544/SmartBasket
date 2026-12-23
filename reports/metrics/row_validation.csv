@@ -1,0 +1,7 @@
+dataset,csv_rows,parquet_rows,difference,status
+orders,3421083,3421083,0,PASS
+products,49688,49688,0,PASS
+aisles,134,134,0,PASS
+departments,21,21,0,PASS
+order_products_prior,32434489,32434489,0,PASS
+order_products_train,1384617,1384617,0,PASS

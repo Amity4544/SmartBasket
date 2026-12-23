@@ -1,0 +1,3 @@
+dataset,total_baskets,minimum_size,maximum_size,average_size,median_size,std_size,single_item_baskets,eligible_baskets,eligible_percentage
+order_products_prior,3214874,1,145,10.09,8.0,7.53,156748,2664106,82.87
+order_products_train,131209,1,80,10.55,9.0,7.93,6845,108963,83.05

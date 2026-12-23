@@ -1,0 +1,4 @@
+eval_set,total_orders,unique_customers,percentage
+prior,3214874,206209,93.97
+train,131209,131209,3.84
+test,75000,75000,2.19

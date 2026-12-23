@@ -1,0 +1,4 @@
+benchmark,csv_seconds,parquet_seconds,speedup,time_reduction_pct
+product_frequency,3.9911,0.4908,8.13,87.7
+repeat_purchases,2.6415,0.122,21.66,95.38
+department_popularity,6.1448,0.4794,12.82,92.2
