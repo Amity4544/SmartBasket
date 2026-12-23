@@ -1,0 +1,41 @@
+# Python environment
+smartbasket_env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Dataset
+data/raw/
+data/processed/
+
+# Model artifacts
+artifacts/
+*.pkl
+*.joblib
+
+# Database files
+*.duckdb
+*.duckdb.wal
+*.db
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# Development tools
+.vscode/
+.ruff_cache/
+.pytest_cache/
+
+# Experiment Tracking
+mlruns/
+mlflow.db
+
+# Operating system files
+.DS_Store
+Thumbs.db
