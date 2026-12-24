@@ -1,0 +1,10 @@
+metric,product_count,percentage
+Total catalogue products,49688,100.000000
+Products with purchases,49641,99.910000
+Products with zero purchases,47,0.090000
+Products with exactly one purchase,250,0.500000
+Products with 1–5 purchases,4068,8.190000
+Products with 1–10 purchases,9098,18.310000
+Products with 1–50 purchases,24316,48.940000
+Products with 1–100 purchases,30643,61.670000
+Products with more than 100 purchases,18998,38.230000

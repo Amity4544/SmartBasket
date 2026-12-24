@@ -50,3 +50,88 @@ Each query returned identical results across formats. Timings are medians of fiv
 ## Next experiment
 
 Reserve later baskets for evaluation and use earlier purchases to estimate each shopper’s repeat and discovery behaviour. Compare personal-frequency and last-basket baselines with a learned ranking model. Report Recall@10 and NDCG@10 alongside separate recall for familiar and first-time items. A first-time item means a product absent from the shopper’s recorded history.
+
+## Phase 2 — Exploratory Data Analysis
+
+Exploratory analysis was conducted on historical customer transactions
+to identify purchasing patterns, recommendation opportunities and
+potential modelling limitations.
+
+A chronological customer-level split was implemented to preserve
+evaluation boundaries and reduce temporal data leakage.
+
+### Dataset Overview
+
+| Metric | Value |
+|---|---:|
+| Customers | 206,209 |
+| Development orders | 2,933,665 |
+| Development purchases | 29,524,435 |
+| Active products | 49,641 |
+| Customer-product interactions | 12,084,910 |
+| User-product matrix sparsity | 99.8821% |
+
+### Key Findings
+
+| Analysis | Finding |
+|---|---|
+| Repeat purchases | 59.07% of development purchases |
+| Product popularity | 9.03% of products generate approximately 80% of purchases |
+| Product discovery | 84.74% of classified discoveries occur within familiar departments |
+| Shopping frequency | Median recorded order interval of 7 days |
+| Product replenishment | Median recorded repurchase interval of 15 days |
+| Recent purchases | 83.66% of observed repurchases occur within five subsequent orders |
+| Replenishment coverage | 45.47% of repurchase events have at least three previously completed intervals |
+| Sparse storage | Estimated 99.76% memory reduction using CSR representation |
+
+### Selected Visualizations
+
+#### Product Popularity Concentration
+
+![Product popularity](reports/figures/eda/product_popularity_pareto.png)
+
+Historical purchases demonstrate a pronounced long-tail distribution,
+motivating personalized ranking and popularity-aware evaluation.
+
+#### Product Discovery by Purchase History
+
+![Product discovery](reports/figures/eda/discovery_by_purchase_history.png)
+
+Customers with extensive purchase histories demonstrate greater
+category familiarity when purchasing previously unseen products.
+
+#### Product Repurchase Behaviour
+
+![Product repurchase](reports/figures/eda/product_repurchase_distributions.png)
+
+Repurchase patterns are analysed using both elapsed days and order
+gaps to investigate personalized replenishment opportunities.
+
+#### Product Association Analysis
+
+![Product associations](reports/figures/eda/product_cosine_associations.png)
+
+Product relationships are explored using co-occurrence, basket-size
+weighting, cosine similarity, confidence and lift.
+
+### Modelling Implications
+
+The exploratory findings motivate the following recommendation strategies.
+
+- Personalized product repurchase prediction.
+- Category-aware product discovery.
+- Item-based collaborative filtering.
+- Basket completion using product associations.
+- Temporal and order-based replenishment features.
+- Sparse matrix representations for efficient computation.
+- History-aware recommendation ranking.
+
+These strategies will be evaluated using chronological validation
+and ranking-based recommendation metrics.
+
+### Analysis Resources
+
+- [Exploratory Analysis Notebook](notebooks/02_exploratory_analysis.ipynb)
+- [EDA Visualizations](reports/figures/eda/)
+- [Analytical Reports](reports/metrics/eda/)
+- [Feature Engineering Plan](reports/metrics/eda/feature_engineering_plan.csv)

@@ -1,0 +1,21 @@
+feature_group,proposed_feature,purpose,priority
+Customer,Historical order frequency,Customer activity,High
+Customer,Average basket size,Shopping volume,High
+Customer,Historical reorder ratio,Repeat purchase tendency,High
+Customer,Shopping interval CV,Shopping regularity,Medium
+Product,Purchase frequency,Global popularity,High
+Product,Unique customer count,Customer reach,High
+Product,Product reorder rate,Product repeat behaviour,High
+Customer-Product,Historical purchase count,Personal preference,High
+Customer-Product,Purchase ratio,Product affinity,High
+Customer-Product,Orders since last purchase,Purchase recency,High
+Customer-Product,Recent purchase frequency,Short-term preference,High
+Customer-Product,Median order gap,Replenishment cycle,High
+Customer-Product,Order gap CV,Repurchase consistency,High
+Customer-Product,Median repurchase days,Temporal replenishment,Medium
+Customer-Product,Capped interval ratio,Temporal reliability,Medium
+Category,Customer aisle affinity,Personalized discovery,High
+Category,Customer department affinity,Category preference,High
+Association,Cosine similarity,Item similarity,High
+Association,Co-occurrence frequency,Basket relationships,High
+Association,Lift and confidence,Association strength,Medium

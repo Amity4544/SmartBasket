@@ -1,0 +1,2 @@
+total_orders,valid_intervals,missing_intervals,minimum_interval,maximum_interval,mean_interval,median_interval,std_interval,q1_interval,q3_interval,skewness,same_day_orders,capped_intervals
+2933665,2727456,206209,0,30,10.167211,7.000000,8.612394,4.000000,14.000000,1.173199,60168,235010

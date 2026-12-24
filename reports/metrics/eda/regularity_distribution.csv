@@ -1,0 +1,2 @@
+total_pairs,mean_day_cv,median_day_cv,q1_day_cv,q3_day_cv,mean_order_cv,median_order_cv,q1_order_cv,q3_order_cv,avg_consecutive_ratio,cv_correlation
+1212622,0.670233,0.627037,0.449810,0.841569,0.610273,0.571979,0.374166,0.792101,0.385181,0.842733

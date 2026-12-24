@@ -1,0 +1,3 @@
+interval_type,total_intervals,unique_customers,unique_products,mean_days,median_days,mean_order_gap,median_order_gap,interval_percentage
+No capped gap,15553932,174867,44023,23.393976,14.000000,3.522429,2.000000,89.187819
+Contains capped gap,1885593,114200,33944,69.019630,52.000000,4.605699,3.000000,10.812181

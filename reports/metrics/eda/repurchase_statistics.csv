@@ -1,0 +1,2 @@
+total_intervals,mean_repurchase_days,median_repurchase_days,std_repurchase_days,q1_days,q3_days,p90_days,p95_days,p99_days,mean_order_gap,median_order_gap,consecutive_order_repurchases,same_day_repurchases,potentially_censored_intervals
+17439525,28.327104,15.000000,35.797916,7.000000,32.000000,66.000000,99.000000,185.000000,3.639554,2.000000,7616174,180372,1885593

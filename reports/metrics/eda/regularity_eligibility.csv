@@ -1,0 +1,6 @@
+eligibility_status,total_customers,total_orders,customer_percentage,order_percentage
+All intervals capped,1789,7906,0.867566,0.269492
+Eligible,155011,2817345,75.171792,96.034994
+Insufficient intervals,40718,99703,19.745986,3.398582
+No available intervals,8686,8686,4.212231,0.296080
+Zero mean interval,5,25,0.002425,0.000852

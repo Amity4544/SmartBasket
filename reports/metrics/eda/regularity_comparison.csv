@@ -1,0 +1,4 @@
+customer_group,total_customers,mean_cv,median_cv,mean_interval,median_intervals
+All eligible customers,155011,0.571940,0.566265,13.558872,11.000000
+No capped intervals,54373,0.549849,0.540371,8.647314,13.000000
+At least one capped interval,100638,0.583876,0.580343,16.212503,10.000000
