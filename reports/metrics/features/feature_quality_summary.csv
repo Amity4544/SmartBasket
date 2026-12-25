@@ -1,0 +1,7 @@
+feature_group,total_features,complete_features,nullable_features,constant_features,avg_availability_pct,min_availability_pct,max_missing_pct
+Customer,18,12,6,0,97.45111111,75.17000000,24.83000000
+Product,10,2,8,0,99.92800000,99.91000000,0.09000000
+Customer-Product,15,15,0,0,100.00000000,100.00000000,0.00000000
+Replenishment,11,2,9,0,41.75454545,13.75000000,86.25000000
+Customer-Aisle,5,5,0,0,100.00000000,100.00000000,0.00000000
+Customer-Department,5,5,0,0,100.00000000,100.00000000,0.00000000

@@ -1,0 +1,65 @@
+feature_group,source_dataset,feature,data_type,description,nullable_in_validation,validation_missing_pct
+Customer,customer_features,customer_total_orders,BIGINT,Total historical orders.,False,0.00000000
+Customer,customer_features,customer_total_purchases,BIGINT,Total historical product purchases.,False,0.00000000
+Customer,customer_features,customer_unique_products,BIGINT,Distinct products purchased.,False,0.00000000
+Customer,customer_features,customer_avg_basket_size,DOUBLE,Average products per historical order.,False,0.00000000
+Customer,customer_features,customer_median_basket_size,DOUBLE,Median historical basket size.,False,0.00000000
+Customer,customer_features,customer_basket_size_std,DOUBLE,Population standard deviation of basket size.,False,0.00000000
+Customer,customer_features,customer_last_basket_size,BIGINT,Products in the latest historical basket.,False,0.00000000
+Customer,customer_features,customer_reorder_ratio,DOUBLE,Proportion of historical purchases that were repeats.,False,0.00000000
+Customer,customer_features,customer_discovery_ratio,DOUBLE,Proportion of new product purchases after the first order.,True,4.21000000
+Customer,customer_features,customer_recent_avg_basket_size,DOUBLE,Average basket size across the latest five orders.,False,0.00000000
+Customer,customer_features,customer_recent_reorder_ratio,DOUBLE,Repeat purchase proportion across the latest five orders.,False,0.00000000
+Customer,customer_features,customer_mean_order_interval,DOUBLE,Mean recorded days between consecutive orders.,True,4.21000000
+Customer,customer_features,customer_median_order_interval,DOUBLE,Median recorded days between consecutive orders.,True,4.21000000
+Customer,customer_features,customer_interval_cv,DOUBLE,Relative variability of historical shopping intervals.,True,24.83000000
+Customer,customer_features,customer_weekly_order_ratio,DOUBLE,"Proportion of order intervals equal to 7, 14, 21 or 28 days.",True,4.21000000
+Customer,customer_features,customer_capped_interval_ratio,DOUBLE,Proportion of order intervals recorded at the 30-day cap.,True,4.21000000
+Customer,customer_features,customer_unique_aisles,BIGINT,Distinct aisles purchased from.,False,0.00000000
+Customer,customer_features,customer_unique_departments,BIGINT,Distinct departments purchased from.,False,0.00000000
+Product,product_features,product_purchase_count,BIGINT,Total historical purchases of the product.,False,0.00000000
+Product,product_features,product_unique_customers,BIGINT,Distinct customers who purchased the product.,False,0.00000000
+Product,product_features,product_reorder_ratio,DOUBLE,Proportion of product purchases that were repeats.,True,0.09000000
+Product,product_features,product_avg_purchases_per_customer,DOUBLE,Average purchases per purchasing customer.,True,0.09000000
+Product,product_features,product_repeat_customer_ratio,DOUBLE,Proportion of buyers who purchased the product repeatedly.,True,0.09000000
+Product,product_features,product_avg_cart_position,DOUBLE,Average position at which the product was added.,True,0.09000000
+Product,product_features,product_avg_relative_cart_position,DOUBLE,Average cart position divided by basket size.,True,0.09000000
+Product,product_features,product_first_cart_ratio,DOUBLE,Proportion of purchases where the product was added first.,True,0.09000000
+Product,product_features,product_avg_basket_size,DOUBLE,Average size of baskets containing the product.,True,0.09000000
+Product,product_features,product_recent_purchase_ratio,DOUBLE,Share of purchases within customers' latest five orders.,True,0.09000000
+Customer-Product,interaction_features,cp_purchase_count,INTEGER,Historical purchases of the product by the customer.,False,0.00000000
+Customer-Product,interaction_features,cp_purchase_ratio,FLOAT,Proportion of customer orders containing the product.,False,0.00000000
+Customer-Product,interaction_features,cp_orders_since_last_purchase,SMALLINT,Historical orders elapsed since the latest purchase.,False,0.00000000
+Customer-Product,interaction_features,cp_purchased_last_order,TINYINT,Indicator that the product appeared in the latest basket.,False,0.00000000
+Customer-Product,interaction_features,cp_orders_since_first_purchase,SMALLINT,Historical orders elapsed since the first purchase.,False,0.00000000
+Customer-Product,interaction_features,cp_purchase_ratio_since_first,FLOAT,Purchase frequency since product adoption.,False,0.00000000
+Customer-Product,interaction_features,cp_purchase_ratio_last_3,FLOAT,Purchase frequency across up to three recent orders.,False,0.00000000
+Customer-Product,interaction_features,cp_purchase_ratio_last_5,FLOAT,Purchase frequency across up to five recent orders.,False,0.00000000
+Customer-Product,interaction_features,cp_purchase_ratio_last_10,FLOAT,Purchase frequency across up to ten recent orders.,False,0.00000000
+Customer-Product,interaction_features,cp_decayed_frequency,FLOAT,Exponentially weighted frequency using a five-order half-life.,False,0.00000000
+Customer-Product,interaction_features,cp_purchase_trend,FLOAT,Recent five-order purchase ratio minus historical purchase ratio.,False,0.00000000
+Customer-Product,interaction_features,cp_avg_cart_position,FLOAT,Customer-specific average product cart position.,False,0.00000000
+Customer-Product,interaction_features,cp_avg_relative_cart_position,FLOAT,Customer-specific average normalized cart position.,False,0.00000000
+Customer-Product,interaction_features,cp_first_cart_ratio,FLOAT,Proportion of customer purchases where the product was added first.,False,0.00000000
+Customer-Product,interaction_features,cp_last_cart_position,SMALLINT,Cart position during the latest product purchase.,False,0.00000000
+Replenishment,interaction_features,cp_days_since_last_purchase,INTEGER,Recorded days from the latest product purchase to the history cutoff.,False,0.00000000
+Replenishment,interaction_features,cp_repurchase_intervals,SMALLINT,Number of completed historical repurchase intervals.,False,0.00000000
+Replenishment,interaction_features,cp_mean_repurchase_days,FLOAT,Mean recorded days between consecutive product purchases.,True,60.30000000
+Replenishment,interaction_features,cp_median_repurchase_days,FLOAT,Median recorded days between consecutive product purchases.,True,60.30000000
+Replenishment,interaction_features,cp_mean_order_gap,FLOAT,Average order-number difference between product purchases.,True,60.30000000
+Replenishment,interaction_features,cp_day_interval_cv,FLOAT,Relative variability of recorded repurchase days.,True,84.39000000
+Replenishment,interaction_features,cp_order_gap_cv,FLOAT,Relative variability of historical repurchase order gaps.,True,84.28000000
+Replenishment,interaction_features,cp_consecutive_ratio,FLOAT,Proportion of repurchases occurring in consecutive orders.,True,60.30000000
+Replenishment,interaction_features,cp_capped_interval_ratio,FLOAT,Proportion of repurchase intervals containing capped order gaps.,True,60.30000000
+Replenishment,interaction_features,cp_day_replenishment_ratio,FLOAT,Recorded elapsed days divided by mean repurchase days.,True,86.25000000
+Replenishment,interaction_features,cp_order_replenishment_ratio,FLOAT,Elapsed historical orders divided by mean repurchase order gap.,True,84.28000000
+Customer-Aisle,customer_aisle_features,ca_purchase_count,INTEGER,Customer purchases within the aisle.,False,0.00000000
+Customer-Aisle,customer_aisle_features,ca_purchase_share,FLOAT,Share of customer purchases belonging to the aisle.,False,0.00000000
+Customer-Aisle,customer_aisle_features,ca_order_ratio,FLOAT,Proportion of customer orders containing the aisle.,False,0.00000000
+Customer-Aisle,customer_aisle_features,ca_reorder_ratio,FLOAT,Repeat product purchase proportion within the aisle.,False,0.00000000
+Customer-Aisle,customer_aisle_features,ca_orders_since_last_purchase,SMALLINT,Historical orders since the latest aisle purchase.,False,0.00000000
+Customer-Department,customer_department_features,cd_purchase_count,INTEGER,Customer purchases within the department.,False,0.00000000
+Customer-Department,customer_department_features,cd_purchase_share,FLOAT,Share of customer purchases belonging to the department.,False,0.00000000
+Customer-Department,customer_department_features,cd_order_ratio,FLOAT,Proportion of customer orders containing the department.,False,0.00000000
+Customer-Department,customer_department_features,cd_reorder_ratio,FLOAT,Repeat product purchase proportion within the department.,False,0.00000000
+Customer-Department,customer_department_features,cd_orders_since_last_purchase,SMALLINT,Historical orders since the latest department purchase.,False,0.00000000

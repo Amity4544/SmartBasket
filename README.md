@@ -205,3 +205,91 @@ subsequent modelling phases.
 - [Recommendation Baselines Notebook](notebooks/03_recommendation_baselines.ipynb)
 - [Evaluation Metrics](reports/metrics/baselines/)
 - [Performance Visualizations](reports/figures/baselines/)
+
+## Feature Engineering
+
+A reusable feature engineering pipeline was developed using Python,
+DuckDB and Parquet to support personalized candidate generation,
+replenishment prediction and supervised recommendation ranking.
+
+The pipeline generates 64 candidate predictors across six feature
+groups using historical purchasing behaviour.
+
+### Feature Groups
+
+| Feature Group | Features | Description |
+|---|---:|---|
+| Customer | 18 | Shopping frequency, basket behaviour and regularity |
+| Product | 10 | Popularity, customer adoption and reorder characteristics |
+| Customer-Product | 15 | Purchase frequency, recency and preference trends |
+| Replenishment | 11 | Repurchase intervals and replenishment indicators |
+| Customer-Aisle | 5 | Historical aisle preferences |
+| Customer-Department | 5 | Historical department preferences |
+| **Total** | **64** | |
+
+### Chronological Feature Generation
+
+Separate training and validation snapshots were constructed
+to prevent target purchase information from entering historical
+feature calculations.
+
+The final eligible development order for each customer was
+reserved as the supervised training target. Validation features
+were generated using the complete development history.
+
+| Metric | Training | Validation |
+|---|---:|---:|
+| Historical customers | 206,209 | 206,209 |
+| Historical orders | 2,736,142 | 2,933,665 |
+| Historical purchases | 27,501,752 | 29,524,435 |
+| Customer-product interactions | 11,208,611 | 12,084,910 |
+| Target customers | 197,523 | 206,209 |
+| Target purchases | 2,022,683 | 2,129,254 |
+
+### Feature Pipeline Architecture
+
+Feature generation is organized into reusable Python modules.
+
+| Module | Responsibility |
+|---|---|
+| `snapshots.py` | Chronological snapshot generation and validation |
+| `customer.py` | Customer purchasing behaviour |
+| `product.py` | Product popularity and purchasing characteristics |
+| `interaction.py` | Customer-product interactions and replenishment |
+| `category.py` | Aisle and department affinity |
+
+The pipeline exports five feature tables and a separate target
+purchase table for each snapshot using Zstandard-compressed
+Parquet files.
+
+### Feature Quality and Coverage
+
+- Generated 64 unique, non-constant candidate predictors.
+- Identified 41 complete features and 23 features with expected
+  missing values in the validation snapshot.
+- Constructed approximately 17.44 million historical repurchase
+  intervals.
+- Verified schema consistency and primary key integrity across
+  all 12 exported datasets.
+- Stored both feature snapshots in approximately 711 MiB.
+
+![Feature Availability](reports/figures/features/feature_availability.png)
+
+### Product Discovery Opportunities
+
+Among validation discovery purchases with known category
+information, 84.81% occurred within previously purchased
+departments.
+
+This closely matches the historical exploratory analysis result
+of 84.74% and supports the use of category affinity features
+for personalized product discovery.
+
+![Discovery Feature Coverage](reports/figures/features/discovery_feature_coverage.png)
+
+### Related Resources
+
+- [Feature Engineering Notebook](notebooks/04_feature_engineering.ipynb)
+- [Feature Generation Modules](src/features/)
+- [Feature Dictionary](reports/metrics/features/feature_dictionary.csv)
+- [Feature Quality Reports](reports/metrics/features/)

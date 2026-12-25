@@ -1,0 +1,13 @@
+snapshot,stage,execution_seconds
+train,Historical snapshot,7.75243820
+train,Customer features,9.12916480
+train,Product features,7.38323030
+train,Interaction features,42.70839590
+train,Replenishment features,46.45308010
+train,Category features,15.92721100
+validation,Historical snapshot,7.16807040
+validation,Customer features,8.35680120
+validation,Product features,7.89293410
+validation,Interaction features,48.32444730
+validation,Replenishment features,51.63244410
+validation,Category features,17.10682290

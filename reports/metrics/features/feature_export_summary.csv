@@ -1,0 +1,13 @@
+snapshot,dataset,rows,columns,file_size_mib,export_seconds,status
+train,customer_features,206209,19,6.41780663,0.34248810,Passed
+train,product_features,49688,13,1.81772137,0.07812040,Passed
+train,interaction_features,11208611,28,276.80727673,15.48969710,Passed
+train,customer_aisle_features,4913500,7,33.62564754,1.51928020,Passed
+train,customer_department_features,1984399,7,15.01549816,0.53910260,Passed
+train,target_purchases,2022683,5,8.77017117,0.29017760,Passed
+validation,customer_features,206209,19,6.74990177,0.46093320,Passed
+validation,product_features,49688,13,1.84186077,0.11482200,Passed
+validation,interaction_features,12084910,28,297.99281120,21.28352490,Passed
+validation,customer_aisle_features,5266306,7,36.21639633,1.24024560,Passed
+validation,customer_department_features,2098023,7,16.16397381,0.65661530,Passed
+validation,target_purchases,2129254,5,9.20529079,0.31744200,Passed

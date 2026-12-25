@@ -1,0 +1,3 @@
+snapshot,exported_files,total_size_mib,export_seconds,total_size_gib
+train,6,342.45412159,18.25886600,0.33442785
+validation,6,368.17023468,24.07358300,0.35954124

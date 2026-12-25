@@ -44,3 +44,6 @@ Thumbs.db
 .tmp/
 *.duckdb.tmp/
 *.duckdb.wal
+
+# Generated feature datasets
+data/features/
