@@ -39,3 +39,8 @@ mlflow.db
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# DuckDB temporary and runtime files
+.tmp/
+*.duckdb.tmp/
+*.duckdb.wal

@@ -135,3 +135,73 @@ and ranking-based recommendation metrics.
 - [EDA Visualizations](reports/figures/eda/)
 - [Analytical Reports](reports/metrics/eda/)
 - [Feature Engineering Plan](reports/metrics/eda/feature_engineering_plan.csv)
+
+## Recommendation Baselines
+
+Four recommendation strategies were implemented to establish
+a reproducible benchmark for personalized next-basket prediction.
+
+| Model | Recommendation Strategy |
+|---|---|
+| Global Popularity | Most frequently purchased products across all customers |
+| Last Basket | Products from the customer's most recent order |
+| Personal Frequency | Products ranked by historical customer purchase frequency |
+| Recency-Weighted Frequency | Historical purchases weighted using exponential decay |
+
+### Evaluation Strategy
+
+A chronological customer-level partitioning strategy was used
+to preserve purchase sequence and prevent future information
+from entering historical recommendation features.
+
+| Partition | Orders | Customers |
+|---|---:|---:|
+| Development | 2,933,665 | 206,209 |
+| Validation | 206,209 | 206,209 |
+| Test | 206,209 | 206,209 |
+
+The development partition was used for recommendation generation,
+while the validation partition was used for model comparison and
+half-life selection. The test partition remains reserved for final
+evaluation.
+
+### Baseline Performance
+
+All models were evaluated at recommendation cutoffs of 5, 10 and 20.
+
+| Model | Precision@10 | Recall@10 | NDCG@10 | Hit Rate@10 |
+|---|---:|---:|---:|---:|
+| Global Popularity | 0.0706 | 0.0701 | 0.0964 | 0.4513 |
+| Last Basket | 0.2299 | 0.2656 | 0.3295 | 0.7819 |
+| Personal Frequency | 0.2721 | 0.3332 | 0.3960 | 0.8536 |
+| **Recency-Weighted Frequency** | **0.2854** | **0.3464** | **0.4137** | **0.8590** |
+
+![Baseline Performance](reports/figures/baselines/baseline_performance_comparison.png)
+
+Recency-Weighted Frequency with a half-life of five orders was
+selected as the primary benchmark, achieving a Recall@10 of
+34.64% and an NDCG@10 of 0.4137.
+
+### Key Findings
+
+- Recency weighting improved Recall@10 by 3.97% relative to
+  Personal Frequency.
+- The selected baseline achieved 58.68% Repeat Recall@10 and
+  80.77% catalogue coverage.
+- Discovery Recall@10 remained limited to 0.30%.
+- Discovery products accounted for 58.27% of missed validation
+  purchases.
+- Among customers with discovery-only baskets, 96.08% received
+  no relevant recommendations within the top ten positions.
+
+![Recommendation Error Analysis](reports/figures/baselines/baseline_error_analysis.png)
+
+These findings motivate personalized discovery candidate generation,
+replenishment-aware feature engineering and supervised ranking in
+subsequent modelling phases.
+
+### Related Resources
+
+- [Recommendation Baselines Notebook](notebooks/03_recommendation_baselines.ipynb)
+- [Evaluation Metrics](reports/metrics/baselines/)
+- [Performance Visualizations](reports/figures/baselines/)
