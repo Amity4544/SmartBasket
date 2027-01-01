@@ -1,3 +1,3 @@
-snapshot,historical_customers,historical_orders,target_customers,target_orders,invalid_history,invalid_targets,chronological_violations,overlapping_orders,historical_purchases,target_purchases,missing_history_baskets,missing_target_baskets,execution_seconds
-train,206209,2736142,197523,197523,0,0,0,0,27501752,2022683,0,0,3.35888720
-validation,206209,2933665,206209,206209,0,0,0,0,29524435,2129254,0,0,3.65067880
+historical_customers,historical_orders,target_customers,target_orders,invalid_history,invalid_targets,chronological_violations,overlapping_orders,historical_purchases,target_purchases,missing_history_baskets,missing_target_baskets,snapshot,execution_seconds
+206209,2736142,197523,197523,0,0,0,0,27501752,2022683,0,0,train,6.88237840
+206209,2933665,206209,206209,0,0,0,0,29524435,2129254,0,0,validation,9.88023900

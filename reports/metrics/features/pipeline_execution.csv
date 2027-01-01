@@ -1,13 +1,13 @@
 snapshot,stage,execution_seconds
-train,Historical snapshot,7.75243820
-train,Customer features,9.12916480
-train,Product features,7.38323030
-train,Interaction features,42.70839590
-train,Replenishment features,46.45308010
-train,Category features,15.92721100
-validation,Historical snapshot,7.16807040
-validation,Customer features,8.35680120
-validation,Product features,7.89293410
-validation,Interaction features,48.32444730
-validation,Replenishment features,51.63244410
-validation,Category features,17.10682290
+train,Historical snapshot,6.88237840
+train,Customer features,8.14342120
+train,Product features,6.98886970
+train,Interaction features,46.46620690
+train,Replenishment features,44.40453790
+train,Category features,18.39384710
+validation,Historical snapshot,9.88023900
+validation,Customer features,10.94418180
+validation,Product features,9.23944650
+validation,Interaction features,59.60861600
+validation,Replenishment features,73.42536800
+validation,Category features,25.53079770

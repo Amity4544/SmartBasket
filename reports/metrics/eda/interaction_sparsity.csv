@@ -1,12 +1,2 @@
-metric,value
-Total customers,206209.000000
-Total catalogue products,49688.000000
-Observed interactions,12084910.000000
-Possible interactions,10246112792.000000
-Matrix density (%),0.117946
-Matrix sparsity (%),99.882054
-Average products per customer,58.605153
-Average customers per product,243.215867
-Estimated dense memory (GiB),38.169745
-Estimated CSR memory (MiB),92.987175
-Estimated memory reduction (%),99.762095
+customers,products,observed,sparsity_pct,dense_gib,csr_mib
+206209,49688,12084910,99.882054,38.169745,92.987175

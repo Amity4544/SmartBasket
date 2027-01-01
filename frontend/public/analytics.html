@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SmartBasket · Recommendation performance</title>
+  <link rel="stylesheet" href="/store/css/style.css">
+  <link rel="stylesheet" href="/store/css/insights.css">
+  <script type="module" src="/store/js/insights.js"></script>
+</head>
+<body class="analytics">
+  <header><div class="wrap bar">
+        <button id="menuToggle" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2 4H18M2 10H18M2 16H18" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+    <strong class="logo">SmartBasket</strong>
+    <a id="back" href="/">← Back to store</a>
+  </div></header>
+  <div id="shade" hidden></div>
+    <div class="layout">
+      <nav id="sidebar" aria-label="Main navigation"></nav>
+      <main class="wrap">
+    <h1>Recommendation performance</h1>
+    <div id="results" aria-live="polite">Loading final test results…</div>
+    <div class="explain">
+      <section>
+        <h2>How SmartBasket recommends</h2>
+        <dl>
+          <dt>ALS</dt><dd>Finds new items using patterns across shoppers.</dd>
+          <dt>Item KNN</dt><dd>Finds products similar to ones a shopper likes.</dd>
+          <dt>LightGBM</dt><dd>Ranks shortlisted products for the “For you” shelf.</dd>
+          <dt>Basket associations</dt><dd>Suggests products often bought together.</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Basket recommendations</h2>
+        <p>Choose a sample basket to see suggestions from the store.</p>
+        <select id="sample" aria-label="Example basket">
+          <option value="196,12427">Soda + Original Beef Jerky</option>
+          <option value="24852,27845">Banana + Organic Whole Milk</option>
+        </select>
+        <h3>Frequently bought together</h3>
+        <div id="example" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+    </div>
+    <button id="toTop" aria-label="Back to top" hidden>↑</button>
+</body>
+</html>

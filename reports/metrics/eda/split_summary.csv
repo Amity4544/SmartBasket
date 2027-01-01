@@ -1,4 +1,4 @@
-data_split,total_orders,total_customers,order_percentage
-development,2933665,206209,87.670000
-test,206209,206209,6.160000
-validation,206209,206209,6.160000
+data_split,orders,customers
+development,2933665,206209
+test,206209,206209
+validation,206209,206209

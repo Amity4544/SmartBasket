@@ -1,0 +1,95 @@
+.accountTools, .insightHeader, .orderPages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.accountTools { justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+.accountTools button, #insights button { color: var(--primary); }
+.accountTools button { background: var(--light-green); padding: 8px 14px; }
+.accountTools button:hover, #insights button:hover { background: #dfeee1; }
+#insights { padding: 0; width: min(840px, 95vw); background: #fff; }
+.insightHeader {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  z-index: 1;
+}
+#closeInsights { background: var(--light-green); font-size: 22px; padding: 4px 13px; }
+#insightBody { padding: 14px 24px 24px; }
+#insights h3 { margin: 24px 0 8px; font-size: 18px; }
+#insights p { font-size: 14px; }
+.statTiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.statTiles div { padding: 15px; background: #ecf6e9; border-radius: 14px; }
+.statTiles span { color: var(--muted); font-size: 13px; }
+.statTiles strong { display: block; font-size: 24px; color: var(--primary); }
+.statBar {
+  display: grid;
+  grid-template-columns: 165px 1fr 84px;
+  align-items: center;
+  font-size: 14px;
+  margin: 9px 0;
+  gap: 10px;
+}
+.statBar b { text-align: right; font-variant-numeric: tabular-nums; }
+.statBar meter { width: 100%; height: 18px; border: 0; min-width: 0; }
+.statBar meter::-webkit-meter-bar { background: #edf1ee; border: 0; }
+.statBar meter::-webkit-meter-optimum-value { background: var(--primary); }
+.statBar meter::-moz-meter-bar { background: var(--primary); }
+#insights details { border-top: 1px solid var(--border); margin-top: 10px; }
+#insights summary { cursor: pointer; font-weight: 600; padding: 14px 0; }
+#insights .orderRow button {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.orderPages { margin-top: 16px; font-size: 13px; }
+.tableScroll { overflow-x: auto; }
+#insights table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+#insights th, #insights td { text-align: right; padding: 10px; font-variant-numeric: tabular-nums; }
+#insights th { background: var(--light-green); }
+#insights :is(th, td):first-child { text-align: left; }
+@media (max-width: 680px) {
+  .accountTools { justify-content: center; }
+  .accountTools button, .orderPages button { padding: 8px; font-size: 12px; }
+  .insightHeader, #insightBody { padding: 14px; }
+  .insightHeader h2 { font-size: 20px; }
+  .statTiles { grid-template-columns: repeat(2, 1fr); }
+  .statTiles div { padding: 10px; }
+  .statBar { grid-template-columns: 1fr auto; gap: 2px; }
+  .statBar meter { grid-area: 2 / 1 / 3 / 3; }
+}
+
+.analytics .bar { justify-content: space-between; }
+.analytics h1 { font-size: clamp(28px, 4vw, 40px); margin: 40px 0 12px; }
+.analytics .statTiles { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 24px 0; }
+.analytics .statTiles div, .explain section {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+}
+.analytics .statTiles b { display: block; min-height: 3em; }
+.analytics .statTiles div:first-child { background: #105c44; color: white; }
+.analytics .statTiles strong { font-size: clamp(26px, 3vw, 39px); color: inherit; margin: 12px 0; }
+.analytics .statTiles div:first-child strong { color: #dbffab; }
+.analytics .statTiles span { font-size: 14px; color: inherit; }
+.explain { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 48px; }
+.explain section { min-width: 0; }
+.explain dt { font-weight: 700; margin-top: 16px; }
+.explain dd { margin: 0; color: var(--muted); }
+.explain select, #example div { background: var(--light-green); padding: 12px; width: 100%; border: none; border-radius: 12px; margin-bottom: 7px; }
+@media (max-width: 950px), (min-width: 1001px) and (max-width: 1170px) {
+  .analytics .statTiles { grid-template-columns: repeat(2, 1fr); }
+  .analytics .statTiles div:first-child { grid-column: 1 / -1; }
+  .analytics .statTiles div { padding: 12px; }
+  .explain { grid-template-columns: 1fr; }
+  .analytics .logo { font-size: 20px; }
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23126748' d='M2 15h36l-6 20H8z'/%3E%3Cpath fill='none' stroke='%23126748' stroke-width='4' d='M9 16L17 4M31 16L23 4'/%3E%3C/svg%3E"
+    />
+    <title>SmartBasket · Your groceries</title>
+    <link rel="stylesheet" href="/store/css/style.css" />
+    <link rel="stylesheet" href="/store/css/shopping.css" />
+    <link rel="stylesheet" href="/store/css/insights.css" />
+    <script type="module" src="/store/js/insights.js"></script>
+    <script type="module" src="/store/js/main.js"></script>
+  </head>
+  <body class="store">
+    <header>
+      <div class="wrap bar">
+        <button id="menuToggle" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2 4H18M2 10H18M2 16H18" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+        <a class="logo" id="logo" href="/">
+          <svg
+            width="35"
+            height="35"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 16h34l-5 18H8zM10 16 18 5m12 11L22 5M15 22l1 6m9-6-1 6" />
+          </svg>
+          SmartBasket
+        </a>
+        <form id="search" role="search">
+          <input id="department" type="hidden" value="">
+          <input
+            id="searchInput"
+            autocomplete="off"
+            type="search"
+            aria-label="Search groceries"
+            placeholder="Search for groceries…"
+            maxlength="150"
+          />
+          <button aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+          </button>
+        </form>
+        <div class="profileBox">
+          <button id="profile" aria-controls="profileMenu" aria-expanded="false">Guest ▾</button>
+          <div id="profileMenu" hidden>
+            <button id="ordersButton" hidden>My orders</button>
+            <button id="guestButton" hidden>Continue as guest</button>
+            <button id="randomButton">Switch to a random customer</button>
+            <small>EXAMPLE SHOPPERS</small>
+            <div id="exampleProfiles"></div>
+            <div id="profileStatus" role="status"></div>
+            <form action="/">
+              <input name="customer" type="number" min="1" max="206209" required
+                     placeholder="Customer ID" aria-label="Customer ID">
+              <button>Go →</button>
+            </form>
+          </div>
+        </div>
+        <button class="primary" id="basket">
+          Basket
+          <b>0</b>
+        </button>
+      </div>
+    </header>
+    <div id="shade" hidden></div>
+    <div class="layout">
+      <nav id="sidebar" aria-label="Main navigation"></nav>
+      <main class="wrap">
+      <div id="hero">
+        <div>
+          <small>YOUR WEEKLY SHOP</small>
+          <h1>Fresh picks for you.</h1>
+          <p>Rediscover your favourites and find something new.</p>
+          <button class="primary" id="discover" hidden>Explore new picks &nbsp; →</button>
+        </div>
+        <svg aria-hidden="true" viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="210" cy="146" r="145" fill="#cde9bc" />
+          <ellipse cx="211" cy="210" rx="160" ry="11" fill="#bad7a6" />
+          <g transform="rotate(-24 127 110)">
+            <rect x="92" y="9" width="64" height="174" rx="32" fill="#e69c3d" />
+            <path
+              d="m103 45 28-9m-28 37 28-9m-28 37 28-9"
+              stroke="#ffdb8a"
+              stroke-width="11"
+              stroke-linecap="round"
+            />
+          </g>
+          <path fill="#207650" d="M215 150Q113 -5 188 28Q218 40 215 150M215 150Q210 0 262 17Q300 45 215 150" />
+          <path d="M222 144Q268 20 304 54T222 144" fill="#69a647" />
+          <circle cx="288" cy="114" r="45" fill="#ffba32" />
+          <path d="M286 75q14-47 57-29-21 32-57 29" fill="#236546" />
+          <circle cx="174" cy="115" r="45" fill="#f36041" />
+          <path d="M174 80q-3-34-49-29 14 29 49 29" fill="#448a4b" />
+          <path d="M75 119h262l-26 81q-2 10-15 10H117q-14 0-16-10z" fill="#13644b" />
+          <path d="M76 120h260" stroke="#103f34" stroke-width="17" stroke-linecap="round" />
+          <path
+            stroke="#7dba8f"
+            stroke-width="10"
+            stroke-linecap="round"
+            d="m126 147 8 38m31-38 4 38m37-38v38m40-38-4 38m43-38-8 38"
+          />
+          <path
+            d="M45 54v26M32 67h26m304 62v20m-10-10h20"
+            stroke="#fff"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+      <section id="departments" aria-labelledby="categoryTitle" hidden>
+        <div class="categoryHeading">
+          <h2 id="categoryTitle">Shop by category</h2>
+          <button id="uncategorized" hidden>Uncategorized</button>
+          <button data-slide="-1" aria-label="Previous categories">←</button>
+          <button data-slide="1" aria-label="Next categories">→</button>
+        </div>
+        <div id="categoryGrid"></div>
+      </section>
+
+      <section id="filterBar" aria-label="Product filters" hidden>
+        <div class="filterGroup">
+          <select id="aisle" aria-label="Aisle" disabled>
+            <option value="">All Aisles</option>
+          </select>
+          <select id="sortBy" aria-label="Sort products">
+            <option value="popular">Most Popular</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+        <button id="clearFilters">Clear filters</button>
+      </section>
+
+      <div id="toast" role="status"></div>
+      <div id="content" aria-live="polite"><div class="skeleton" aria-label="Loading groceries"></div></div>
+      <footer>
+        SmartBasket &nbsp; · &nbsp; Demo store &nbsp; · &nbsp;
+        <button id="credits">Photo credits</button>
+      </footer>
+    </main>
+    </div>
+    <button id="toTop" aria-label="Back to top" hidden>↑</button>
+    <dialog aria-label="Shopping details">
+      <button class="close" aria-label="Close">×</button>
+      <div id="panel"></div>
+    </dialog>
+    <dialog id="insights" aria-labelledby="insightTitle">
+      <div class="insightHeader">
+        <h2 id="insightTitle"></h2>
+        <button id="closeInsights" aria-label="Close view">×</button>
+      </div>
+      <div id="insightBody" aria-live="polite"></div>
+    </dialog>
+  </body>
+</html>
