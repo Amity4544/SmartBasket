@@ -1,5 +1,6 @@
 """Shared paths and defaults for SmartBasket."""
 
+import os
 from pathlib import Path
 
 
@@ -8,7 +9,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 DATA_DIR = PROJECT_ROOT / "data"
 PROCESSED_DIR = DATA_DIR / "processed"
-SERVING_DIR = DATA_DIR / "serving"
+DEMO = os.getenv("SMARTBASKET_DEMO") == "1"
+SERVING_DIR = DATA_DIR / ("demo" if DEMO else "serving")
 
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 EVALUATION_DIR = OUTPUTS_DIR / "final_model_selection"

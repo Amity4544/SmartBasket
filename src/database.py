@@ -6,7 +6,7 @@ from pathlib import Path
 
 import duckdb
 
-from src.config import SERVING_DIR, TOP_K
+from src.config import DEMO, SERVING_DIR, TOP_K
 
 # Keep the interface between the offline pipeline and the application explicit.
 COLUMNS = {
@@ -38,6 +38,8 @@ def connect(folder: Path = SERVING_DIR) -> Iterator[duckdb.DuckDBPyConnection]:
                 raise ValueError(
                     f"{path.name} lacks columns: {', '.join(sorted(absent))}"
                 )
+            if DEMO and "user_id" in table.columns:
+                table = table.filter("user_id IN (1, 2, 3, 4)")
             table.create_view(name)
         yield db
 

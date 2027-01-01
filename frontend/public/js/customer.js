@@ -1,16 +1,23 @@
+import { demo } from './mode.js';
 import { getProfiles, getRandom } from './api.js';
 
 const requested = Number(new URLSearchParams(location.search).get('customer'));
-export const customerId = Number.isSafeInteger(requested) && requested > 0 && requested <= 206209
+export const customerId = Number.isSafeInteger(requested) && requested > 0 && requested <= (demo ? 4 : 206209)
   ? requested : null;
 
 export function setupCustomer() {
   const profile = document.querySelector('#profile');
   const menu = document.querySelector('#profileMenu');
+  if (demo) {
+    menu.querySelector('form')?.remove();
+    menu.querySelector('small').textContent = 'FICTIONAL SHOPPERS';
+    document.querySelector('#randomButton').textContent = 'Try another demo shopper';
+    document.querySelector('#hero p').textContent = 'Demo picks based on simulated purchases.';
+  }
   const status = document.querySelector('#profileStatus');
   const switchTo = id => location.assign(id ? '/?customer=' + id : '/');
   document.querySelector('#logo').href = customerId ? '/?customer=' + customerId : '/';
-  profile.textContent = customerId ? 'Customer ' + customerId + ' ▾' : 'Guest ▾';
+  profile.textContent = customerId ? (demo ? 'Demo shopper ' : 'Customer ') + customerId + ' ▾' : 'Guest ▾';
   document.querySelector('#ordersButton').hidden = !customerId;
   document.querySelector('#guestButton').hidden = !customerId;
 
@@ -54,7 +61,7 @@ export function setupCustomer() {
         const button = document.createElement('button');
         const note = document.createElement('span');
         button.textContent = item.label;
-        note.textContent = item.description + ' · ID ' + item.user_id;
+        note.textContent = demo ? item.description : item.description + ' · ID ' + item.user_id;
         button.append(note);
         button.onclick = () => switchTo(item.user_id);
         list.append(button);

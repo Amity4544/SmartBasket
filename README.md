@@ -6,6 +6,21 @@ Across **206,209 customers**, at least one top-10 recommendation appeared in the
 
 [Results](#test-results) · [Run locally](#run-locally) · [ML pipeline](src/README.md) · [API](backend/README.md) · [Storefront](frontend/README.md)
 
+
+## Live Demo
+
+[Launch SmartBasket](https://smartbasket-app.jollyplant-be134e7b.centralindia.azurecontainerapps.io/)
+
+The application is containerised using Docker and deployed on Microsoft Azure Container Apps.
+
+- Explore the store as a guest or choose from four fictional customer profiles.
+- Discover personalised recommendations, similar products and frequently bought-together items.
+- Explore the analytics dashboard to understand the recommendation models and their offline performance.
+
+The demo uses fictional customer histories, while the reported model metrics are based on the original offline evaluation across 206,209 customers.
+
+The application scales to zero when idle, so the first request may take a few moments.
+
 ![Personalised groceries for a returning shopper, with For you, New to you and Buy again sections](reports/screenshots/personalized_homepage.webp)
 
 ## Explore the demo

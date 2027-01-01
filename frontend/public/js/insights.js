@@ -1,3 +1,4 @@
+import { demo } from './mode.js';
 import { setupNavigation } from './navigation.js';
 import { getOrders, getCustomerStats, getModelStats, getShelves } from './api.js';
 import { customerId } from './customer.js';
@@ -47,7 +48,7 @@ async function historyView(offset) {
   const counts = departments.map(d => [d.department, d.purchases, number(d.purchases)]);
   const max = Math.max(1, ...departments.map(d => d.purchases));
 
-  return `<p>Customer ${customerId} · Recorded purchase history</p>
+  return `<p>Customer ${customerId} · ${demo ? 'Simulated purchase history' : 'Recorded purchase history'}</p>
     ${tiles([
       ['Orders', number(total)], ['Distinct products', number(customer.distinct_products)],
       ['Items per order', customer.avg_basket_size.toFixed(1)], ['Repeat purchases', percent(repeat_share)]
@@ -95,7 +96,7 @@ async function analytics() {
     results.innerHTML = `<p>Top 10 from a catalogue of 49,688 products · ${test.customers.toLocaleString('en-US')} customers</p>
       <div class="statTiles">${cards.map(([name, value, text]) =>
         `<div><b>${name}</b><strong>${value}</strong><span>${text}</span></div>`).join('')}</div>
-      <p>Offline test · ${escape(test.method)} · Repeat recall covers ${test.repeat_customers.toLocaleString('en-US')} customers with repeat purchases.</p>`;
+      <p>${demo ? 'Demo shelves use simulated purchases and product relationships. ' : ''}Offline test · ${escape(test.method)} · Repeat recall covers ${test.repeat_customers.toLocaleString('en-US')} customers with repeat purchases.</p>`;
   } catch {
     results.textContent = 'Final test results unavailable. Check the model reports and reload.';
   }

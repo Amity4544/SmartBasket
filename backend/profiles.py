@@ -8,6 +8,7 @@ from math import fsum
 from fastapi import APIRouter, Query
 
 from backend.schemas import BASKET_SHELF_LIMIT, BasketContext, GuestSession, Profile, Recommendation
+from src.config import DEMO
 from src.database import connect, fetch_all, fetch_one
 
 router = APIRouter(prefix="/api/v1", tags=["Shopping profiles"])
@@ -26,7 +27,12 @@ def random_customer(exclude: int | None = Query(None, gt=0)) -> dict[str, int]:
 @router.get("/profiles")
 @lru_cache(maxsize=1)
 def profiles() -> list[Profile]:
-    """Select distinct real shoppers once per server process."""
+    """Use the synthetic profiles in the isolated demo build."""
+    if DEMO:
+        labels = ["Frequent shopper", "Produce shopper", "Snack lover", "Variety seeker"]
+        return [Profile(user_id=i, label=label, description="Simulated orders")
+                for i, label in enumerate(labels, 1)]
+
     with connect() as db:
         db.execute("""
             CREATE TEMP TABLE shoppers AS
