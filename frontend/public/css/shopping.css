@@ -3,15 +3,15 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 28px 0 18px;
+  margin: 16px 0;
   background: #e3f3da;
   border-radius: 26px;
   overflow: hidden;
-  padding: 0 6%;
+  padding: 0 5%;
 }
-#hero div { padding: 28px 0; }
-#hero svg { width: 40%; align-self: end; }
-.row { justify-content: space-between; margin: 27px 0 14px; }
+#hero div { padding: 14px 0; }
+#hero svg { width: 40%; max-height: clamp(128px, 23vh, 154px); align-self: end; }
+.row { justify-content: space-between; margin: 18px 0 10px; }
 
 /* Product cards and horizontal shelves */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 15px; }
@@ -266,13 +266,10 @@ article:hover { box-shadow: 0 4px 12px #1650320f; }
 #profileMenu form button { width: auto; white-space: nowrap; }
 #profileMenu input { min-width: 0; }
 
-/* Compact hero and product shelves */
-#hero { margin: 22px 0; padding: 0 5%; }
-#hero div { padding: 18px 0; }
-#hero svg { max-height: 192px; }
-#hero h1, .pageTitle, .empty h1 { font-size: clamp(27px, 3vw, 38px); }
-#hero p { margin-bottom: 10px; }
-#hero .primary { padding: 9px 18px; }
+/* Keep the banner flexible when headings wrap or a shopper has an extra action. */
+#hero h1, .pageTitle, .empty h1 { font-size: clamp(25px, 2.5vw, 32px); }
+#hero p { margin-bottom: 5px; }
+#hero .primary { padding: 7px 14px; }
 .cardTitle {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -324,7 +321,7 @@ article:hover { box-shadow: 0 4px 12px #1650320f; }
 @keyframes shimmer { to { background-position: -180% 0; } }
 
 /* Basket page. Only the recommendation shelves scroll horizontally. */
-.pageTitle { margin: 30px 0 22px; }
+.pageTitle { margin: 20px 0 16px; }
 .cartLayout {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(265px, 3fr);
@@ -442,7 +439,33 @@ main:has(#hero[hidden]):has(#filterBar[hidden]) #departments { display: none; }
   .categoryHeading h2 { font-size: 17px; }
   #uncategorized { font-size: 11px; padding: 5px; }
 }
-@media (min-width: 1001px) and (max-width: 1200px) {
-  #categoryGrid { gap: 4px; }
-  #categoryGrid button { font-size: 11px; overflow-wrap: anywhere; }
+
+/* Desktop shopping density. Keep the category labels readable. */
+@media (min-width: 741px) {
+  #search { padding: 2px 7px 2px 12px; }
+  #searchInput { padding: 6px 4px; font-size: 14px; }
+  #search button { padding: 7px; }
+  #departments { margin: 14px 0 6px; }
+  .categoryHeading { margin-bottom: 5px; }
+  .categoryHeading h2 { font-size: 18px; }
+  #categoryGrid { row-gap: 5px; }
+  #categoryGrid span { width: 48px; height: 48px; border-radius: 14px; }
+  #categoryGrid button { white-space: normal; overflow-wrap: anywhere; }
+  .row button { padding: 7px 10px; font-size: 13px; }
+  #content article:not(.cartItem) { padding: 10px; border-radius: 15px; }
+  #content .product { font-size: 14px; }
+  #content .product .photo { height: clamp(100px, 10vw, 128px); }
+  #content .product .photo img { height: 100%; min-height: 0; }
+  #content .priceTag small { font-size: 11px; letter-spacing: .5px; }
+  #content .priceTag strong { font-size: 16px; }
+  #content .step button { padding: 8px; font-size: 13px; }
+  .cartItem { padding: 10px 0; }
+  .cartName .photo, .cartName img { width: 50px; height: 50px; }
+  #content .basketRow .product .photo { height: 100px; }
+  .summary { padding: 16px; }
+  .summary h2 { font-size: 19px; }
+}
+@media (min-width: 1001px) and (max-width: 1280px) {
+  #categoryGrid { column-gap: 4px; }
+  #categoryGrid button { font-size: 11px; }
 }

@@ -98,7 +98,7 @@ select { font: inherit; min-width: 0; color: inherit; }
 #profile { white-space: nowrap; }
 
 /* Shared storefront and analytics navigation */
-:root { --rail: 222px; --header: 84px; }
+:root { --rail: clamp(176px, 14vw, 204px); --header: 68px; }
 body > header { position: sticky; top: 0; z-index: 8; }
 header .bar { width: min(1560px, 96%); padding: 0; min-height: var(--header); }
 .bar .logo { min-width: var(--rail); }
@@ -107,7 +107,7 @@ header .bar { width: min(1560px, 96%); padding: 0; min-height: var(--header); }
   margin: 0 auto;
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
-  gap: 24px;
+  gap: 18px;
   align-items: start;
 }
 .layout main { width: 100%; min-width: 0; margin: 0; padding-bottom: 30px; }
@@ -148,6 +148,22 @@ header .bar { width: min(1560px, 96%); padding: 0; min-height: var(--header); }
   font-size: 20px;
   padding: 7px 16px;
   z-index: 4;
+}
+/* Compact desktop navigation. Keep the mobile menu and touch spacing. */
+@media (min-width: 741px) {
+  body { font-size: 14px; }
+  header .bar { gap: 12px; }
+  .bar .logo { font-size: 20px; gap: 6px; }
+  .bar .logo svg { width: 27px; height: 27px; }
+  .bar :is(#profile, #basket) { font-size: 13px; padding: 9px 13px; }
+  h2 { font-size: 21px; }
+  p { font-size: 14px; }
+}
+@media (min-width: 1001px) {
+  #sidebar { gap: 3px; padding: 6px 8px 16px 0; }
+  #sidebar small { margin: 18px 10px 5px; font-size: 10px; }
+  #sidebar a { padding: 10px 9px; font-size: 13px; gap: 8px; border-radius: 11px; }
+  #sidebar a svg { width: 17px; height: 17px; flex: none; }
 }
 @media (max-width: 1000px) {
   .layout { display: block; width: 94%; }
