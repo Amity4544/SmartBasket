@@ -1,23 +1,48 @@
-"""Smoke-test the demo locally or on Azure. No Azure credentials needed."""
+"""Check the SmartBasket demo and report intermittent network failures."""
+import argparse
 import json
 import sys
-from urllib.error import HTTPError
+from datetime import datetime, timezone
+from http.client import IncompleteRead, RemoteDisconnected
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:8001"
+BASE = "http://127.0.0.1:8001"
+MAX_RETRIES = 2
+RETRYABLE = (RemoteDisconnected, ConnectionResetError, ConnectionAbortedError, TimeoutError, IncompleteRead)
+READ_ONLY_POSTS = {"/api/v1/profiles/guest", "/api/v1/basket/shelves"}
+retries = 0
 
 
 def get(path, body=None, expected=200):
+    global retries
     data = None if body is None else json.dumps(body).encode()
-    req = Request(BASE + path, data=data, headers={"Content-Type": "application/json"})
-    try:
-        with urlopen(req, timeout=30) as response:
-            if response.status != expected:
-                raise RuntimeError(f"{path} returned {response.status}, expected {expected}")
-            return response.read()
-    except HTTPError as error:
-        if error.code != expected:
-            raise
+    # Both POST endpoints compute recommendations without saving changes.
+    limit = MAX_RETRIES if body is None or path in READ_ONLY_POSTS else 0
+    for attempt in range(limit + 1):
+        req = Request(BASE + path, data=data, headers={"Content-Type": "application/json"})
+        label = f"{req.get_method()} {path}"
+        try:
+            with urlopen(req, timeout=30) as response:
+                if response.status != expected:
+                    raise RuntimeError(f"{label} returned {response.status}, expected {expected}")
+                return response.read()
+        except HTTPError as error:
+            error.close()
+            if error.code == expected:
+                return b""
+            raise RuntimeError(f"{label} returned HTTP {error.code}, expected {expected}") from error
+        except (URLError, *RETRYABLE) as error:
+            reason = getattr(error, "reason", error)
+            stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            message = f"{stamp} {label} attempt {attempt + 1}: {reason}"
+            if attempt == limit or not isinstance(reason, RETRYABLE):
+                raise RuntimeError(message) from error
+            retries += 1
+            delay = 2 ** attempt
+            print(f"{message}. Retrying in {delay}s", flush=True)
+            sleep(delay)
 
 
 def api(path, body=None):
@@ -57,4 +82,18 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("url", nargs="?", default=BASE)
+    parser.add_argument("--strict", action="store_true", help="Fail on the first disconnect")
+    args = parser.parse_args()
+    BASE = args.url.rstrip("/")
+    if args.strict:
+        MAX_RETRIES = 0
+    try:
+        main()
+    except (RuntimeError, OSError) as error:
+        sys.exit(f"FAILED: {error}")
+    if retries:
+        print(f"Checks passed after {retries} network retries. Connection was intermittent.")
+    else:
+        print("All checks passed without retries.")
